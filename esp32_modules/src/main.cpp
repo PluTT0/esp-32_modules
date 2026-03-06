@@ -6,7 +6,6 @@
 #include <SPI.h>
 #include <Wire.h>
 
-
 // ST7789 Display Pins (Hardware SPI)
 #define TFT_CS 1
 #define TFT_RST 4
@@ -31,7 +30,7 @@ void setup() {
   Wire.begin(5, 6);
 
   // Initialize Display
-  tft.init(135, 240);
+  tft.init(240, 240);
   tft.setRotation(3);
   tft.fillScreen(ST77XX_BLACK);
   tft.setTextColor(ST77XX_WHITE);
@@ -95,24 +94,30 @@ void loop() {
   // Display Data
   tft.fillScreen(ST77XX_BLACK); // Clear screen (or partial update for speed)
 
-  tft.setCursor(0, 0);
+  int pad_x = 10;
+  int pad_y = 10;
+
+  tft.setCursor(pad_x, pad_y);
   tft.setTextColor(ST77XX_CYAN);
   tft.setTextSize(2);
   tft.println("AHT20+BMP280");
 
-  tft.println(""); // Spacer
+  // Spacer
+  tft.setCursor(pad_x, tft.getCursorY() + 10);
 
   // Temperature (Average or just AHT)
   tft.setTextColor(ST77XX_YELLOW);
   tft.print("Tmp: ");
   tft.print(temp.temperature, 1);
   tft.println(" C");
+  tft.setCursor(pad_x, tft.getCursorY());
 
   // Humidity
   tft.setTextColor(ST77XX_BLUE);
   tft.print("Hum: ");
   tft.print(humidity.relative_humidity, 1);
   tft.println(" %");
+  tft.setCursor(pad_x, tft.getCursorY());
 
   // Pressure
   tft.setTextColor(ST77XX_GREEN);
